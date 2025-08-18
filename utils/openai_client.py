@@ -7,7 +7,7 @@ load_dotenv()
 client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
 
 
-def ask_gpt(prompt: str) -> str:
+async def ask_gpt(prompt: str) -> str:
     """
     Надсилає запит у ChatGPT і повертає відповідь.
     """

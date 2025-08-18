@@ -45,7 +45,7 @@ async def translate_text(update: Update, context: ContextTypes.DEFAULT_TYPE):
     language = context.user_data.get("language", "Українська")
 
     prompt = f"Переклади наступний текст на {language}:\n{user_text}"
-    translated_text = ask_gpt(prompt)  # якщо ask_gpt async → треба await ask_gpt(prompt)
+    translated_text = await ask_gpt(prompt)
 
     keyboard = [
         [InlineKeyboardButton("Змінити мову", callback_data="change")],
@@ -76,7 +76,7 @@ async def translator_buttons(update: Update, context: ContextTypes.DEFAULT_TYPE)
         return ConversationHandler.END
 
 
-# ===== ConversationHandler для перекладача =====
+# ConversationHandler для перекладача
 def get_translator_handler():
     return ConversationHandler(
         entry_points=[CommandHandler("translator", translator_start)],
