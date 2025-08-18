@@ -70,7 +70,7 @@ async def talk_with_personality(update: Update, context: ContextTypes.DEFAULT_TY
     base_prompt = PERSONALITIES[choice]
     user_message = update.message.text
 
-    response = ask_gpt(f"{base_prompt}\nКористувач: {user_message}")
+    response = await ask_gpt(f"{base_prompt}\nКористувач: {user_message}")
     await update.message.reply_text(f"{response}\n\n❌ Напиши /end щоб завершити.")
     return TALKING
 

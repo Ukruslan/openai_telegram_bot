@@ -31,7 +31,7 @@ async def gpt_answer(update: Update, context: ContextTypes.DEFAULT_TYPE):
     Отримання питання від користувача і передача в GPT
     """
     user_question = update.message.text
-    answer = ask_gpt(user_question)
+    answer = await ask_gpt(user_question)
 
     await update.message.reply_text(f"🤖 Відповідь ChatGPT:\n\n{answer}")
     return ConversationHandler.END
