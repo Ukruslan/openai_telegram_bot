@@ -14,9 +14,6 @@ ASKING = 1
 
 
 async def gpt_start(update: Update, context: ContextTypes.DEFAULT_TYPE):
-    """
-    Початок діалогу з GPT (/gpt)
-    """
     image_path = os.path.join("images", "gpt.jpg")
     if os.path.exists(image_path):
         with open(image_path, "rb") as photo:
@@ -27,9 +24,6 @@ async def gpt_start(update: Update, context: ContextTypes.DEFAULT_TYPE):
 
 
 async def gpt_answer(update: Update, context: ContextTypes.DEFAULT_TYPE):
-    """
-    Отримання питання від користувача і передача в GPT
-    """
     user_question = update.message.text
     answer = await ask_gpt(user_question)
 
@@ -38,17 +32,11 @@ async def gpt_answer(update: Update, context: ContextTypes.DEFAULT_TYPE):
 
 
 async def gpt_cancel(update: Update, context: ContextTypes.DEFAULT_TYPE):
-    """
-    Вихід з діалогу
-    """
     await update.message.reply_text("❌ Сесію GPT завершено. Використай /start для нової команди.")
     return ConversationHandler.END
 
 
 def get_gpt_handler():
-    """
-    Повертає ConversationHandler для GPT
-    """
     return ConversationHandler(
         entry_points=[CommandHandler("gpt", gpt_start)],
         states={

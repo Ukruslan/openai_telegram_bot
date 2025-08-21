@@ -21,9 +21,6 @@ PERSONALITIES = {
 
 
 async def talk_start(update: Update, context: ContextTypes.DEFAULT_TYPE):
-    """
-    Початок команди /talk – вибір особистості
-    """
     image_path = os.path.join("images", "talk.jpg")
     if os.path.exists(image_path):
         with open(image_path, "rb") as photo:
@@ -41,9 +38,6 @@ async def talk_start(update: Update, context: ContextTypes.DEFAULT_TYPE):
 
 
 async def choose_personality(update: Update, context: ContextTypes.DEFAULT_TYPE):
-    """
-    Вибір особистості (callback)
-    """
     query = update.callback_query
     await query.answer()
 
@@ -59,9 +53,6 @@ async def choose_personality(update: Update, context: ContextTypes.DEFAULT_TYPE)
 
 
 async def talk_with_personality(update: Update, context: ContextTypes.DEFAULT_TYPE):
-    """
-    Діалог з обраною особистістю
-    """
     choice = context.user_data.get("personality")
     if not choice:
         await update.message.reply_text("⚠️ Спочатку вибери особистість через /talk")

@@ -29,16 +29,35 @@ logger = logging.getLogger(__name__)
 
 # Хендлери
 async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
-    user = update.effective_user
-    await update.message.reply_text(
-        f"Привіт, {user.first_name}! 👋\n"
-        f"Я бот з ChatGPT. Використай:\n"
-        f"/random – випадковий факт\n"
-        f"/gpt – постав своє запитання\n"
-        f"/talk – діалог із відомою особистістю\n"
-        f"/quiz – спробуй пройти квіз\n"
-        f"/translator - введи текст для перекладу\n"
-    )
+    user = await update.effective_user
+
+    # Шлях до картинки
+    image_path = os.path.join("images", "welcome.jpg")
+    if os.path.exists(image_path):
+        with open(image_path, "rb") as photo:
+            await update.message.reply_photo(
+                photo=photo,
+                caption=(
+                    f"Привіт, {user.first_name}! 👋\n\n"
+                    f"Я бот з ChatGPT. Використай:\n"
+                    f"/random – випадковий факт\n"
+                    f"/gpt – постав своє запитання\n"
+                    f"/talk – діалог із відомою особистістю\n"
+                    f"/quiz – спробуй пройти квіз\n"
+                    f"/translator - введи текст для перекладу\n"
+                )
+            )
+    else:
+        await update.message.reply_text(
+            f"Привіт, {user.first_name}! 👋\n"
+            f"Я бот з ChatGPT. Використай:\n"
+            f"/random – випадковий факт\n"
+            f"/gpt – постав своє запитання\n"
+            f"/talk – діалог із відомою особистістю\n"
+            f"/quiz – спробуй пройти квіз\n"
+            f"/translator - введи текст для перекладу\n"
+        )
+
 
 
 # Запуск бота

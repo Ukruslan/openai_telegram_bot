@@ -4,9 +4,6 @@ from telegram.ext import ContextTypes
 from utils.openai_client import ask_gpt
 
 async def random_fact(update: Update, context: ContextTypes.DEFAULT_TYPE):
-    """
-    Handles the /random command
-    """
     # Buttons
     keyboard = [
         [InlineKeyboardButton("Хочу ще факт 🔄", callback_data="fact_more")],
@@ -26,9 +23,6 @@ async def random_fact(update: Update, context: ContextTypes.DEFAULT_TYPE):
 
 
 async def random_fact_buttons(update: Update, context: ContextTypes.DEFAULT_TYPE):
-    """
-    Handles button clicks for /random
-    """
     query = update.callback_query
     await query.answer()
 

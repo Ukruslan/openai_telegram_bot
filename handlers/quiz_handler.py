@@ -17,9 +17,6 @@ TOPICS = ["Історія", "Наука", "Кіно", "Математика"]
 
 
 async def quiz_start(update: Update, context: ContextTypes.DEFAULT_TYPE):
-    """
-    Початок квізу – вибір теми
-    """
     image_path = os.path.join("images", "quiz.jpg")
     if os.path.exists(image_path):
         with open(image_path, "rb") as photo:
@@ -35,9 +32,6 @@ async def quiz_start(update: Update, context: ContextTypes.DEFAULT_TYPE):
 
 
 async def choose_topic(update: Update, context: ContextTypes.DEFAULT_TYPE):
-    """
-    Вибір теми
-    """
     query = update.callback_query
     await query.answer()
 
@@ -49,9 +43,6 @@ async def choose_topic(update: Update, context: ContextTypes.DEFAULT_TYPE):
 
 
 async def ask_question(update: Update, context: ContextTypes.DEFAULT_TYPE):
-    """
-    Отримати питання від GPT
-    """
     topic = context.user_data.get("topic")
     context.user_data["question_number"] += 1
 
@@ -60,7 +51,7 @@ async def ask_question(update: Update, context: ContextTypes.DEFAULT_TYPE):
         f"та правильну відповідь у форматі:\n"
         f"Питання: ...\nВідповідь: ..."
     )
-    gpt_response = ask_gpt(prompt)
+    gpt_response = await ask_gpt(prompt)
 
     try:
         question_text, answer_text = gpt_response.split("Відповідь:")
@@ -76,9 +67,6 @@ async def ask_question(update: Update, context: ContextTypes.DEFAULT_TYPE):
 
 
 async def receive_answer(update: Update, context: ContextTypes.DEFAULT_TYPE):
-    """
-    Отримання відповіді користувача і перевірка
-    """
     user_answer = update.message.text.strip()
     correct_answer = context.user_data.get("current_answer", "")
 
@@ -100,9 +88,6 @@ async def receive_answer(update: Update, context: ContextTypes.DEFAULT_TYPE):
 
 
 async def quiz_buttons(update: Update, context: ContextTypes.DEFAULT_TYPE):
-    """
-    Обробка натискання кнопок після відповіді
-    """
     query = update.callback_query
     await query.answer()
     data = query.data
@@ -111,7 +96,17 @@ async def quiz_buttons(update: Update, context: ContextTypes.DEFAULT_TYPE):
         await query.edit_message_text("Отримуємо наступне питання...")
         return await ask_question(update, context)
     elif data == "change":
-        return await quiz_start(update, context)
+        keyboard = [[InlineKeyboardButton(t, callback_data=t)] for t in TOPICS]
+        reply_markup = InlineKeyboardMarkup(keyboard)
+
+        # оновлюємо повідомлення з вибором теми
+        await query.edit_message_text("🔄 Оберіть нову тему:", reply_markup=reply_markup)
+
+        # скидаємо прогрес
+        context.user_data["topic"] = None
+        context.user_data["question_number"] = 0
+        return CHOOSING_TOPIC
+
     elif data == "end":
         await query.edit_message_text(
             f"🎉 Квіз завершено! Твій фінальний рахунок: {context.user_data.get('score',0)}"
@@ -121,9 +116,6 @@ async def quiz_buttons(update: Update, context: ContextTypes.DEFAULT_TYPE):
 
 
 def get_quiz_handler():
-    """
-    ConversationHandler для /quiz
-    """
     return ConversationHandler(
         entry_points=[CommandHandler("quiz", quiz_start)],
         states={
