@@ -29,7 +29,7 @@ logger = logging.getLogger(__name__)
 
 # Хендлери
 async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
-    user = await update.effective_user
+    user = update.effective_user
 
     # Шлях до картинки
     image_path = os.path.join("images", "welcome.jpg")

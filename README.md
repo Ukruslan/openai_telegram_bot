@@ -25,10 +25,16 @@ Logs will be saved in bot.log.
 
 📂 Project structure project/ │── main.py # Entry point │── handlers/ # Handlers for different commands │ ├── random_handler.py │ ├── gpt_handler.py │ ├── talk_handler.py │ ├── quiz_handler.py │ └── translator_handler.py │── .env # Tokens and secrets (DO NOT commit!) │── requirements.txt # Dependencies │── bot.log # Bot logs └── README.md
 
-🛠 Used libraries
+Features
+/start - Welcome message with main menu
+Random fact generator with GPT integration
+Direct GPT chat interface
+Personality-based conversations (Ілон Маск, Тарас Шевченко, Альберт Ейнштейн)
+Quiz functionality
+Translator -  translator from other languages ("Ukrainian", "English", "Spanish", "German", "French")
 
-python-telegram-bot
 
-python-dotenv
-
-logging
+Requirements
+Python 3.7+
+Telegram Bot Token (from @BotFather)
+OpenAI API Key
